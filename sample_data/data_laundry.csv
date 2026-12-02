@@ -1,0 +1,9 @@
+tanggal,layanan,berat_kg,harga_per_kg,total_biaya,status_bayar
+2026-03-01,Cuci Komplit Reguler,15,7000,105000,Lunas
+2026-03-01,Cuci Kering Kilat,8,12000,96000,Lunas
+2026-03-01,Setrika Saja,10,5000,50000,Belum Lunas
+2026-03-02,Cuci Komplit Reguler,22,7000,154000,Lunas
+2026-03-02,Bed Cover Besar,4,35000,140000,Lunas
+2026-03-02,Cuci Kering Kilat,12,12000,144000,Lunas
+2026-03-03,Cuci Komplit Reguler,30,7000,210000,Lunas
+2026-03-03,Setrika Saja,18,5000,90000,Lunas

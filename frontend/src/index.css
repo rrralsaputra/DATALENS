@@ -1,0 +1,411 @@
+/*
+ * DataLens — Design System & Global Styles
+ * ==========================================
+ * PRD Section 9: UI/UX Requirements
+ *
+ * Typography:
+ *   Heading → Plus Jakarta Sans (font-bold tracking-tight)
+ *   Body    → Inter (UI & paragraphs)
+ *   Mono    → JetBrains Mono (KPI numbers, Rupiah, chart axes)
+ *
+ * Design Direction:
+ *   Vibrant Dark Indigo (#0F1129 canvas, #181B3E elevated glass cards)
+ */
+
+@import "tailwindcss";
+
+/* ─── Custom Theme ──────────────────────────────────────────── */
+@theme {
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Color Palette — Warm, editorial, approachable (PRD 9.1) */
+  /* Primary: Deep navy/indigo with warmth */
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+
+  /* Accent: Warm amber/gold for highlights */
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
+
+  /* Success: Organic green */
+  --color-success-50: #f0fdf4;
+  --color-success-500: #22c55e;
+  --color-success-700: #15803d;
+
+  /* Warning: Warm orange */
+  --color-warning-50: #fff7ed;
+  --color-warning-500: #f97316;
+  --color-warning-700: #c2410c;
+
+  /* Danger: Soft red */
+  --color-danger-50: #fef2f2;
+  --color-danger-500: #ef4444;
+  --color-danger-700: #b91c1c;
+
+  /* Surface colors — Vibrant Dark Indigo */
+  --color-surface-900: #0F1129;
+  --color-surface-800: #181B3E;
+  --color-surface-700: #1E224D;
+  --color-surface-600: #2D326B;
+  --color-surface-500: #3a3a55;
+  --color-surface-400: #52526e;
+  --color-surface-300: #7a7a95;
+  --color-surface-200: #a8a8be;
+  --color-surface-100: #d4d4e0;
+  --color-surface-50: #ececf2;
+
+  /* Text */
+  --color-text-primary: #f1f1f6;
+  --color-text-secondary: #a8a8be;
+  --color-text-muted: #7a7a95;
+  --color-text-inverse: #0f0f1a;
+
+  /* Spacing scale */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+
+  /* Border radius — Organic, not sharp */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Shadows — Soft, warm */
+  --shadow-soft: 0 2px 15px -3px rgba(99, 102, 241, 0.08),
+                 0 4px 6px -4px rgba(99, 102, 241, 0.05);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
+  --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.25);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.5s var(--ease-out-expo);
+  --animate-slide-up: slide-up 0.5s var(--ease-out-expo);
+  --animate-scale-in: scale-in 0.3s var(--ease-out-expo);
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+
+/* ─── Base Styles ───────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+    background-color: #0F1129;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    line-height: 1.6;
+    font-size: 1rem;
+    background-color: #0F1129;
+  }
+
+  /* Headings — Plus Jakarta Sans modern SaaS display font */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #F8FAFC;
+    letter-spacing: -0.025em;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  h4 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  a {
+    color: var(--color-primary-400);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--color-primary-300);
+  }
+
+  /* Focus states — PRD Section 10: visible focus state */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-400);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-primary-600);
+    color: white;
+  }
+}
+
+
+/* ─── Component Utilities ───────────────────────────────────── */
+@layer components {
+  /* Glass card — Elevated Glass #181B3E */
+  .card-glass {
+    background: rgba(24, 27, 62, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 8px 30px -6px rgba(4, 6, 28, 0.55);
+    transition: all 0.28s var(--ease-out-expo);
+  }
+
+  .card-glass:hover {
+    border-color: rgba(129, 140, 248, 0.5);
+    box-shadow: 0 0 28px rgba(124, 58, 237, 0.22);
+    transform: translateY(-2px);
+  }
+
+  /* Solid card — Elevated #181B3E */
+  .card-solid {
+    background: #181B3E;
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 6px 24px -6px rgba(4, 6, 28, 0.45);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-solid:hover {
+    border-color: rgba(129, 140, 248, 0.45);
+    box-shadow: 0 0 24px rgba(124, 58, 237, 0.18);
+  }
+
+  /* Primary button — Electric Violet #7C3AED */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: white;
+    background: linear-gradient(135deg, #7C3AED, #6D28D9);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.25s var(--ease-out-expo);
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    box-shadow: 0 6px 22px rgba(124, 58, 237, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+  }
+
+  /* Secondary/ghost button */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: 1px solid var(--color-surface-500);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .btn-secondary:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-primary-400);
+    background: rgba(99, 102, 241, 0.08);
+  }
+
+  /* Input fields */
+  .input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--color-text-primary);
+    background: #0F1129;
+    border: 1px solid rgba(129, 140, 248, 0.28);
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+  }
+
+  .input-field::placeholder {
+    color: rgba(165, 180, 252, 0.5);
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: #7C3AED;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+  }
+
+  /* Badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.025em;
+  }
+
+  .badge-primary {
+    color: var(--color-primary-200);
+    background: rgba(99, 102, 241, 0.15);
+  }
+
+  .badge-success {
+    color: var(--color-success-500);
+    background: rgba(34, 197, 94, 0.12);
+  }
+
+  .badge-warning {
+    color: var(--color-warning-500);
+    background: rgba(249, 115, 22, 0.12);
+  }
+
+  .badge-danger {
+    color: var(--color-danger-500);
+    background: rgba(239, 68, 68, 0.12);
+  }
+
+  /* Loading skeleton — PRD Section 15: loading states */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-700) 25%,
+      var(--color-surface-600) 50%,
+      var(--color-surface-700) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    border-radius: var(--radius-md);
+  }
+
+  @keyframes skeleton-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
+
+
+/* ─── Print / PDF Export Styles (PRD F11) ─────────────────────── */
+@media print {
+  html,
+  body,
+  .min-h-screen {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt;
+  }
+
+  header, nav, .print\:hidden, button, form, input, .step-navigation {
+    display: none !important;
+  }
+
+  .card-glass, .card-solid {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1, h2, h3, h4, .text-white {
+    color: #111827 !important;
+  }
+
+  p, span, .text-\[\#a8a8be\], .text-\[\#d4d4e0\], .text-slate-300, .text-slate-200, .text-indigo-200 {
+    color: #374151 !important;
+  }
+
+  .recharts-responsive-container {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

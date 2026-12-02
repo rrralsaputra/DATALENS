@@ -1,0 +1,10 @@
+tanggal,nama_produk,kategori,jumlah,harga_satuan,total_pendapatan,metode_bayar
+2026-03-01,Kopi Susu Gula Aren,Minuman,25,18000,450000,QRIS
+2026-03-01,Americano,Minuman,12,15000,180000,Tunai
+2026-03-01,Croissant Butter,Makanan,10,22000,220000,QRIS
+2026-03-02,Kopi Susu Gula Aren,Minuman,30,18000,540000,Transfer
+2026-03-02,Matcha Latte,Minuman,15,24000,360000,QRIS
+2026-03-02,Roti Bakar Cokelat,Makanan,8,16000,128000,Tunai
+2026-03-03,Kopi Susu Gula Aren,Minuman,40,18000,720000,QRIS
+2026-03-03,Americano,Minuman,18,15000,270000,QRIS
+2026-03-03,Croissant Butter,Makanan,14,22000,308000,Transfer
